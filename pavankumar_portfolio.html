@@ -1,75 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gali Pavankumar | Data Analyst Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pavankumar Gali — Tech Enthusiast</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-    body { background: #f9fafb; color: #333; }
-    header { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #0078d7, #00bcd4); color: #fff; }
-    header h1 { font-size: 2.5rem; }
-    header p { margin-top: 10px; font-size: 1.2rem; }
-    section { max-width: 900px; margin: 60px auto; padding: 0 20px; }
-    h2 { color: #0078d7; margin-bottom: 20px; border-bottom: 2px solid #00bcd4; display: inline-block; }
-    .about p { line-height: 1.6; }
-    .skills ul { display: flex; flex-wrap: wrap; list-style: none; gap: 10px; }
-    .skills li { background: #e0f7fa; padding: 8px 16px; border-radius: 20px; }
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-    .project { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.2s; }
-    .project:hover { transform: translateY(-5px); }
-    .project h3 { color: #0078d7; margin-bottom: 10px; }
-    .contact { text-align: center; margin-bottom: 60px; }
-    .contact a { color: #0078d7; text-decoration: none; display: block; margin-top: 10px; }
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0b1220;
+      --accent1: #7c3aed;
+      --accent2: #06b6d4;
+      --muted: #94a3b8;
+      --card: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(135deg,var(--bg1),var(--bg2));-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:980px;margin:0 auto;padding:48px 20px}
+
+    /* Header / Hero */
+    .hero{display:flex;align-items:center;gap:28px;padding:64px 0}
+    .intro{flex:1}
+    .name{font-weight:800;font-size:40px;letter-spacing:-0.02em;margin-bottom:8px;color:#fff}
+    .title{font-weight:600;color:linear-gradient(90deg,var(--accent1),var(--accent2));margin-bottom:18px;color:#cfe9ff}
+    .desc{color:var(--muted);line-height:1.6;max-width:60ch}
+
+    .panel{width:220px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .panel p{margin:6px 0;color:#dbeafe;font-weight:600}
+    .panel .muted{color:var(--muted);font-weight:400;font-size:14px}
+
+    /* Sections */
+    section{margin-top:48px;padding:32px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.02)}
+    section h2{font-size:18px;color:#cfe9ff;margin:0 0 18px 0;font-weight:700}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:var(--card);padding:8px 14px;border-radius:999px;color:#dff6ff;font-weight:600;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.15)}
+
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .project{padding:18px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.025)}
+    .project h3{margin:0 0 8px 0;color:#e8f7ff;font-weight:700}
+    .project p{margin:0;color:var(--muted);line-height:1.5}
+    .meta{margin-top:10px;color:#a7c9df;font-weight:600;font-size:13px}
+
+    /* Footer / contact */
+    .contact-grid{display:flex;gap:18px;flex-wrap:wrap}
+    .contact-item{padding:12px 14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02);color:#e6f3ff}
+
+    /* small screens */
+    @media (max-width:720px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .panel{width:100%}
+      .name{font-size:28px}
+    }
+
+    /* subtle animations */
+    .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .7s ease forwards}
+    .delay-1{animation-delay:.1s}
+    .delay-2{animation-delay:.2s}
+    .delay-3{animation-delay:.3s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-  <header>
-    <h1>Gali Pavankumar</h1>
-    <p>Aspiring Data Analyst | Python | SQL | Power BI</p>
-  </header>
+  <div class="container">
+    <header class="hero">
+      <div class="intro">
+        <div class="name fade-up delay-1">Pavankumar Gali</div>
+        <div class="title fade-up delay-2">Tech Enthusiast</div>
+        <p class="desc fade-up delay-3">Passionate about technology and data, I enjoy turning ideas into impactful solutions through logical thinking and modern tools.</p>
+      </div>
 
-  <section class="about">
-    <h2>About Me</h2>
-    <p>I’m a data enthusiast skilled in Python, SQL, and Power BI, passionate about transforming raw data into actionable insights. I have developed projects in data visualization and machine learning, including traffic sign prediction and a sales analysis dashboard.</p>
-  </section>
+      <aside class="panel fade-up delay-2">
+        <p>Contact</p>
+        <p class="muted">📞 8978048311</p>
+        <p class="muted">🔗 <a href="https://www.linkedin.com/in/pavankumar-gali-7a173a259/" target="_blank">linkedin.com/in/pavankumar-gali-7a173a259</a></p>
+      </aside>
+    </header>
 
-  <section class="skills">
-    <h2>Skills</h2>
-    <ul>
-      <li>Python</li>
-      <li>SQL</li>
-      <li>Power BI</li>
-      <li>Excel</li>
-      <li>Machine Learning</li>
-      <li>Data Visualization</li>
-      <li>Statistics</li>
-    </ul>
-  </section>
+    <main>
+      <section class="fade-up delay-2">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div class="skill">Python</div>
+          <div class="skill">SQL</div>
+          <div class="skill">Power BI</div>
+          <div class="skill">Excel</div>
+          <div class="skill">Machine Learning</div>
+          <div class="skill">Data Visualization</div>
+          <div class="skill">Statistics</div>
+        </div>
+      </section>
 
-  <section class="projects">
-    <h2>Projects</h2>
-    <div class="project">
-      <h3>Blinkit Sales Dashboard (Power BI)</h3>
-      <p>Developed an interactive Power BI dashboard to analyze Blinkit sales performance and KPIs, enabling real-time insights and data-driven decisions.</p>
-      <p><strong>Tools:</strong> Power BI, Excel, SQL</p>
-      <a href="#" target="_blank">🔗 View Dashboard</a>
-    </div>
+      <section class="fade-up delay-3">
+        <h2>Projects</h2>
+        <div class="projects">
+          <div class="project">
+            <h3>Blinkit Sales Dashboard</h3>
+            <p>Power BI dashboard focused on sales performance and KPI visualizations.</p>
+            <div class="meta">Tools: Power BI, Excel, SQL</div>
+          </div>
 
-    <div class="project">
-      <h3>Traffic Sign Prediction using Machine Learning (Python)</h3>
-      <p>Built a machine learning model to classify traffic signs using CNNs. Focused on image preprocessing, model accuracy, and data visualization.</p>
-      <p><strong>Tools:</strong> Python, TensorFlow, NumPy, Pandas</p>
-      <a href="#" target="_blank">🔗 View Code</a>
-    </div>
-  </section>
+          <div class="project">
+            <h3>Traffic Sign Prediction</h3>
+            <p>Machine learning model for traffic sign classification using convolutional neural networks.</p>
+            <div class="meta">Tools: Python, TensorFlow, NumPy, Pandas</div>
+          </div>
+        </div>
+      </section>
 
-  <section class="contact">
-    <h2>Contact</h2>
-    <p>📧 pavankumar.gali207@gmail.com</p>
-    <p>📞 8978048311</p>
-    <a href="https://www.linkedin.com/in/pavankumar-gali-7a173a259/" target="_blank">🔗 LinkedIn Profile</a>
-  </section>
+      <section class="fade-up delay-3">
+        <h2>About</h2>
+        <p class="desc">A tech enthusiast with a focus on data and practical solutions. I enjoy building analytic pipelines and ML prototypes that solve real problems and communicate insights effectively.</p>
+      </section>
+
+      <section class="fade-up delay-2">
+        <h2>Contact</h2>
+        <div class="contact-grid">
+          <div class="contact-item">📧 pavankumar.gali207@gmail.com</div>
+          <div class="contact-item">📞 8978048311</div>
+          <div class="contact-item">🔗 <a href="https://www.linkedin.com/in/pavankumar-gali-7a173a259/" target="_blank">LinkedIn</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer style="text-align:center;margin-top:28px;color:var(--muted);font-size:13px">© 2025 Pavankumar Gali</footer>
+  </div>
 </body>
 </html>
